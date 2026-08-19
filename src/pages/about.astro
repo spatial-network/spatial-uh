@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PersonCard from '../components/PersonCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { tiers } from '../data/people';
+---
+
+<Layout
+  title="About"
+  description="Spatial-UH is a network of researchers at the University of Helsinki working across disciplines with spatial thinking, geospatial data, and GIS. Meet the people behind it."
+>
+  <Hero compact eyebrow="About" title="A network of spatial thinkers, across every faculty" />
+
+  <section class="section section--tight">
+    <div class="container prose">
+      <p>
+        When we think of spatial data and analysis, a few familiar fields probably come to mind
+        first — geography, perhaps geoinformatics. But spatial thinking reaches far beyond these.
+        It shows up across disciplines, from computer science and cultural studies to archaeology
+        and medicine. It's not just about maps or locations: spatial thinking helps us understand
+        relationships, patterns, and movement in the world around us — how diseases spread, how
+        people move through cities, how cultural influences travel, or how ancient sites were
+        connected.
+      </p>
+      <p>
+        Geospatial data and analysis add real value to a wide range of research questions, which
+        is why they're used — and taught — across many different faculties at the University of
+        Helsinki.
+      </p>
+      <p>
+        That realization — that so many of us are working with spatial questions, often without
+        knowing about each other — sparked an idea: why not build a network of spatial thinkers
+        across disciplines and faculties? What began as a simple exchange of ideas is growing into
+        something bigger: a thriving community, a hub for sharing tools, data, knowledge, and
+        resources, and a space for collaboration around joint projects and shared funding
+        opportunities.
+      </p>
+      <p>
+        This website is a window into our activities, highlighting our research and teaching, and
+        sharing news and updates from our growing community.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <CTABanner />
+    <p class="container form-note">Signing in with a University of Helsinki account is required to register.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Who we are"
+        title="Meet the network"
+        description="Colleagues from across the university who help set the direction of Spatial-UH and keep it running."
+      />
+      {tiers.map((tier) => (
+        <div class="tier">
+          <div class="tier-head">
+            <h3>{tier.label}</h3>
+            <p>{tier.description}</p>
+          </div>
+          <div class="people-grid">
+            {tier.people.map((person) => (
+              <PersonCard person={person} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose {
+    max-width: 48rem;
+  }
+
+  .prose p {
+    color: var(--color-ink-soft);
+    font-size: 1.05rem;
+  }
+
+  .form-note {
+    text-align: center;
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  .tier {
+    margin-bottom: 3rem;
+  }
+
+  .tier:last-child {
+    margin-bottom: 0;
+  }
+
+  .tier-head h3 {
+    margin-bottom: 0.25rem;
+  }
+
+  .tier-head p {
+    color: var(--color-ink-soft);
+    max-width: 40rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .people-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .people-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .people-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

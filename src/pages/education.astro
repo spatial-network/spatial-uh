@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { departments } from '../data/courses';
+---
+
+<Layout
+  title="Education"
+  description="Spatial teaching across departments at the University of Helsinki — GIS, Python, remote sensing, and mapping courses taught by Spatial-UH members."
+>
+  <Hero compact eyebrow="Education" title="Teaching by departments" description="Spatial thinking is taught far beyond geography. Here's where to find it across the University of Helsinki." />
+
+  <section class="section">
+    <div class="container">
+      {departments.map((dept) => (
+        <div class="department">
+          <SectionHeading title={dept.department} />
+          <div class="course-grid">
+            {dept.courses.map((course) => (
+              <CourseCard course={course} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .department {
+    margin-bottom: 3.5rem;
+  }
+
+  .department:last-child {
+    margin-bottom: 0;
+  }
+
+  .course-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .course-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .course-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

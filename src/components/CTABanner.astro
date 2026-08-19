@@ -1,0 +1,64 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Want to join the Spatial-UH network?',
+  description = 'If you work with or are curious about spatial data, methods, or thinking — in any field — we would love to have you.',
+} = Astro.props;
+---
+
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <div>
+      <h2>{title}</h2>
+      <p class="lede">{description}</p>
+    </div>
+    <a class="button button--primary" href="https://forms.office.com/e/LvDm0BEZQQ" target="_blank" rel="noopener noreferrer">
+      Register to join
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    background: var(--color-ink);
+    color: var(--color-bg);
+    border-radius: var(--radius-lg);
+    margin: 0 auto;
+    max-width: var(--max-width);
+    padding: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cta-inner {
+    max-width: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .cta-banner h2 {
+    color: var(--color-bg);
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-banner .lede {
+    color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+    margin: 0;
+  }
+
+  .cta-banner .button--primary {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    flex: none;
+  }
+
+  .cta-banner .button--primary:hover {
+    background: var(--color-surface-alt);
+  }
+</style>

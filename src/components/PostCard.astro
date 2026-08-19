@@ -1,0 +1,81 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { title, date, category, author, authorRole, summary } = post.data;
+
+const formattedDate = date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const tagClass = category === 'Announcement' ? 'tag--terracotta' : 'tag--green';
+---
+
+<article class={`post-card card ${featured ? 'post-card--featured' : ''}`}>
+  <div class="post-meta">
+    <span class={`tag ${tagClass}`}>{category}</span>
+    <time datetime={date.toISOString()}>{formattedDate}</time>
+  </div>
+  <h3><a href={`/news/${post.id}`}>{title}</a></h3>
+  <p class="summary">{summary}</p>
+  <p class="byline">{author}{authorRole ? `, ${authorRole}` : ''}</p>
+  <a class="link-arrow" href={`/news/${post.id}`}>Read the feature</a>
+</article>
+
+<style>
+  .post-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+  }
+
+  .post-card--featured {
+    padding: 2.25rem;
+    border-color: var(--color-green);
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+
+  .post-card h3 {
+    margin: 0.35rem 0 0.1rem;
+  }
+
+  .post-card h3 a {
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .post-card h3 a:hover {
+    color: var(--color-green);
+  }
+
+  .summary {
+    color: var(--color-ink-soft);
+  }
+
+  .byline {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .link-arrow {
+    margin-top: auto;
+    font-size: 0.9rem;
+  }
+</style>

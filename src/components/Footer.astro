@@ -1,0 +1,92 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand">Spatial<span class="brand-dash">·</span>UH</p>
+      <p class="footer-tagline">For everyone who thinks spatially.</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/education">Education</a>
+      <a href="/research">Research</a>
+      <a href="/news">News</a>
+      <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="footer-meta">
+      <p>A network of researchers at the University of Helsinki working across geography, computer science, humanities, and the environmental sciences.</p>
+      <p class="footer-copy">© {year} Spatial-UH · University of Helsinki</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface-alt);
+    padding-block: 3rem;
+    margin-top: 4rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1.4fr;
+      align-items: start;
+    }
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .brand-dash {
+    color: var(--color-green);
+  }
+
+  .footer-tagline {
+    color: var(--color-ink-soft);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-ink);
+  }
+
+  .footer-meta {
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .footer-copy {
+    margin-top: 0.75rem;
+    color: var(--color-ink-soft);
+    opacity: 0.8;
+  }
+</style>

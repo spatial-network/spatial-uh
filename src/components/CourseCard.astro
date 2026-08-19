@@ -1,0 +1,87 @@
+---
+import type { Course } from '../data/courses';
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+---
+
+<article class="course-card card">
+  <div class="course-head">
+    <span class="tag tag--green">{course.code}</span>
+    <span class="course-level">{course.level}</span>
+  </div>
+  <h3>{course.title}</h3>
+  <p class="description">{course.description}</p>
+  <dl class="meta">
+    <div>
+      <dt>Instructor{course.instructors.includes('&') || course.instructors.includes(',') ? 's' : ''}</dt>
+      <dd>{course.instructors}</dd>
+    </div>
+    <div>
+      <dt>Language</dt>
+      <dd>{course.language}</dd>
+    </div>
+  </dl>
+  <a class="link-arrow" href={course.link} target="_blank" rel="noopener noreferrer">Course page</a>
+</article>
+
+<style>
+  .course-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+  }
+
+  .course-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .course-level {
+    font-size: 0.8rem;
+    color: var(--color-ink-soft);
+    font-weight: 500;
+  }
+
+  .course-card h3 {
+    margin: 0.2rem 0 0.1rem;
+  }
+
+  .description {
+    color: var(--color-ink-soft);
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .meta dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.15rem;
+  }
+
+  .meta dd {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  .link-arrow {
+    margin-top: auto;
+    font-size: 0.9rem;
+  }
+</style>

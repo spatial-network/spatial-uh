@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PostCard from '../components/PostCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const [latest, ...rest] = posts;
+const more = rest.slice(0, 2);
+---
+
+<Layout title="Spatial-UH">
+  <Hero
+    eyebrow="Spatial Network · University of Helsinki"
+    title="For everyone who thinks spatially."
+    description="Spatial-UH connects researchers who work with or are interested in spatial thinking, geospatial data, and GIS-related topics across disciplines — from geography and computer science to archaeology, medicine, and the humanities."
+  >
+    <div class="hero-actions">
+      <a class="button button--primary" href="/about">Meet the network</a>
+      <a class="button button--ghost" href="/news">Read the latest</a>
+    </div>
+  </Hero>
+
+  <section class="section intro">
+    <div class="container intro-grid">
+      <p class="lede">
+        The network fosters collaboration between researchers, joint funding initiatives, and
+        shared learning around spatial research and teaching at the University of Helsinki.
+      </p>
+      <p>
+        This website is a central hub for sharing research, teaching, and collaborative
+        opportunities within the network. Find all our members and instructions for joining
+        under <a class="link-arrow" href="/about">About</a>.
+      </p>
+    </div>
+  </section>
+
+  {latest && (
+    <section class="section section--alt">
+      <div class="container">
+        <SectionHeading
+          eyebrow="Spatial Work in Focus"
+          title="Inspiring spatial work from across the university"
+          description="Each feature highlights a project, paper, dataset, or initiative from one of our members."
+        />
+        <PostCard post={latest} featured />
+        {more.length > 0 && (
+          <div class="more-posts">
+            {more.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        )}
+        <p class="archive-link">
+          <a class="link-arrow" href="/news">Browse the full archive</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight">
+    <CTABanner />
+  </section>
+</Layout>
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .intro {
+    padding-block: 0 clamp(1rem, 3vw, 2rem);
+  }
+
+  .intro-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .intro-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .more-posts {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .more-posts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .archive-link {
+    margin-top: 2rem;
+  }
+</style>

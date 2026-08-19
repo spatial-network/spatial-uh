@@ -1,0 +1,196 @@
+---
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Education', href: '/education' },
+  { label: 'Research', href: '/research' },
+  { label: 'News', href: '/news' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+  const normalized = href.replace(/\/$/, '') || '/';
+  if (normalized === '/') return currentPath === '/';
+  return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
+}
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="9" cy="21" r="2.4" fill="#f2c879"/>
+        <circle cx="22" cy="10" r="2.4" fill="#f2c879"/>
+        <circle cx="23" cy="23" r="2.4" fill="#4c9a72"/>
+        <circle cx="10" cy="9" r="2.4" fill="#4c9a72"/>
+        <path d="M9 21 22 10M22 10 23 23M9 21 23 23M9 21 10 9M10 9 22 10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <span class="brand-word">Spatial<span class="brand-dash">·</span>UH</span>
+    </a>
+
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="visually-hidden">Toggle navigation</span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 1.9rem;
+    height: 1.9rem;
+    color: var(--color-ink);
+  }
+
+  .brand-dash {
+    color: var(--color-green);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    height: 2px;
+    background: var(--color-ink);
+    border-radius: 1px;
+  }
+
+  .site-nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--color-ink);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--color-ink);
+    border-color: var(--color-green);
+  }
+
+  @media (max-width: 51.9rem) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      inset-inline: 0;
+      top: 100%;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .site-nav.is-open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem 1.5rem 1.25rem;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+  }
+
+  @media (min-width: 52rem) {
+    .nav-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = nav?.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+  });
+
+  nav?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).tagName === 'A') {
+      nav.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

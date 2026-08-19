@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Layout
+  title="Research"
+  description="A directory of spatial research at the University of Helsinki is coming soon. In the meantime, explore Spatial Work in Focus for research highlights from our members."
+>
+  <Hero compact eyebrow="Research" title="Coming soon" />
+
+  <section class="section section--tight">
+    <div class="container placeholder-grid">
+      <div class="card placeholder-card">
+        <span class="tag tag--green">Under construction</span>
+        <h2>A directory of spatial research is on its way</h2>
+        <p>
+          We're building a page to showcase publications, ongoing projects, and datasets from
+          across the Spatial-UH network — organised so it's easy to find research by discipline,
+          method, or theme.
+        </p>
+        <p>
+          In the meantime, our <strong>Spatial Work in Focus</strong> series highlights individual
+          projects and papers from members every month.
+        </p>
+        <div class="placeholder-actions">
+          <a class="button button--primary" href="/news">Browse Spatial Work in Focus</a>
+          <a class="button button--ghost" href="/contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .placeholder-grid {
+    display: flex;
+    justify-content: center;
+  }
+
+  .placeholder-card {
+    padding: clamp(2rem, 4vw, 3rem);
+    max-width: 40rem;
+    text-align: left;
+  }
+
+  .placeholder-card h2 {
+    margin-top: 1rem;
+  }
+
+  .placeholder-card p {
+    color: var(--color-ink-soft);
+  }
+
+  .placeholder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+</style>
