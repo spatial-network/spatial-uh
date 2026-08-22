@@ -52,25 +52,18 @@ import CTABanner from '../components/CTABanner.astro';
   .contact-grid {
     display: grid;
     gap: 2.5rem;
-    max-width: 56rem;
+    max-width: 48rem;
   }
 
   .intro {
     font-size: 1.05rem;
     color: var(--color-ink-soft);
-    max-width: 42rem;
   }
 
   .contact-cards {
     display: grid;
     gap: 1.5rem;
     grid-template-columns: 1fr;
-  }
-
-  @media (min-width: 40rem) {
-    .contact-cards {
-      grid-template-columns: 1fr 1fr;
-    }
   }
 
   .contact-card {
