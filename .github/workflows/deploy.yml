@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Rebuilds monthly on the 1st at 03:00 UTC, mainly to refresh the
+    # Research page's ORCID publication data without needing a manual push.
+    - cron: '0 3 1 * *'
 
 permissions:
   contents: read
