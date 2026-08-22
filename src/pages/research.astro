@@ -1,23 +1,78 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { tiers } from '../data/people';
+import { fetchRecentWorks } from '../lib/orcid';
+
+const board = tiers.find((tier) => tier.id === 'board')?.people ?? [];
+const boardWithOrcid = board.filter((person) => person.orcid);
+
+const publications = await Promise.all(
+  boardWithOrcid.map(async (person) => ({
+    person,
+    ...(await fetchRecentWorks(person.orcid as string, 5)),
+  })),
+);
 ---
 
 <Layout
   title="Research"
-  description="A directory of spatial research at the University of Helsinki is coming soon. In the meantime, explore Spatial Work in Focus for research highlights from our members."
+  description="Recent publications from Spatial-UH board members, pulled from their public ORCID records."
 >
-  <Hero compact eyebrow="Research" title="Coming soon" />
+  <Hero
+    compact
+    eyebrow="Research"
+    title="Recent publications"
+    description="A full research directory across the whole network is on its way. In the meantime, here's recent work from our board members, pulled live from their public ORCID records at build time."
+  />
 
-  <section class="section section--tight">
+  <section class="section">
+    <div class="container pub-grid">
+      {publications.map(({ person, works, total, ok }) => (
+        <article class="card pub-card">
+          <div>
+            <h3>{person.name}</h3>
+            <p class="role">{person.title}</p>
+          </div>
+
+          {ok && works.length > 0 ? (
+            <>
+              <ul class="work-list">
+                {works.map((work) => (
+                  <li>
+                    <a href={work.url} target="_blank" rel="noopener noreferrer">{work.title}</a>
+                    {(work.journal || work.year) && (
+                      <span class="work-meta">{[work.journal, work.year].filter(Boolean).join(' · ')}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <a class="link-arrow" href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">
+                View all {total} publications on ORCID
+              </a>
+            </>
+          ) : (
+            <p class="unavailable">
+              Publications couldn't be loaded right now —
+              <a href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">view on ORCID</a>.
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--tight section--alt">
     <div class="container placeholder-grid">
       <div class="card placeholder-card">
         <span class="tag tag--green">Under construction</span>
-        <h2>A directory of spatial research is on its way</h2>
+        <h2>A full directory is on its way</h2>
         <p>
-          We're building a page to showcase publications, ongoing projects, and datasets from
-          across the Spatial-UH network — organised so it's easy to find research by discipline,
-          method, or theme.
+          The list above only covers board members who have a public ORCID record on file. We're
+          building a page to showcase publications, projects, and datasets from across the whole
+          Spatial-UH network — organised so it's easy to find research by discipline, method, or
+          theme.
         </p>
         <p>
           In the meantime, our <strong>Spatial Work in Focus</strong> series highlights individual
@@ -33,6 +88,86 @@ import Hero from '../components/Hero.astro';
 </Layout>
 
 <style>
+  .pub-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .pub-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .pub-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pub-card h3 {
+    margin-bottom: 0.15rem;
+    font-size: 1.1rem;
+  }
+
+  .pub-card .role {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .work-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .work-list li {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .work-list li:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .work-list a {
+    display: block;
+    text-decoration: none;
+    color: var(--color-ink);
+    font-weight: 500;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .work-list a:hover {
+    color: var(--color-green);
+  }
+
+  .work-meta {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+  }
+
+  .pub-card .link-arrow {
+    font-size: 0.88rem;
+    margin-top: auto;
+  }
+
+  .unavailable {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
   .placeholder-grid {
     display: flex;
     justify-content: center;

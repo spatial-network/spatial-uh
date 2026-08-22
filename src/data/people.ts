@@ -5,6 +5,8 @@ export interface Person {
   faculty: string;
   role?: string;
   link?: string;
+  /** ORCID iD (0000-0000-0000-0000), used to pull recent publications on the Research page. */
+  orcid?: string;
 }
 
 export interface Tier {
@@ -55,12 +57,14 @@ export const tiers: Tier[] = [
         title: 'Professor of Geoinformatics',
         department: 'Department of Geosciences and Geography',
         faculty: 'Faculty of Science',
+        orcid: '0000-0002-6625-4922',
       },
       {
         name: 'Kamyar Hasanzadeh',
         title: 'Lecturer in Geoinformatics, Docent in Urban Informatics',
         department: 'Department of Geosciences and Geography',
         faculty: 'Faculty of Science',
+        orcid: '0000-0002-0705-7662',
       },
       {
         name: 'Anu Lahtinen',
@@ -68,6 +72,7 @@ export const tiers: Tier[] = [
         department: 'Department of Philosophy, History and Art Studies',
         faculty: 'Faculty of Arts',
         link: 'https://researchportal.helsinki.fi/fi/persons/anu-lahtinen',
+        orcid: '0000-0001-6016-2253',
       },
       {
         name: 'Jussi T. Eronen',
@@ -75,6 +80,7 @@ export const tiers: Tier[] = [
         department: 'Ecosystems and Environment Research Programme',
         faculty: 'Faculty of Biological and Environmental Sciences',
         link: 'https://researchportal.helsinki.fi/en/persons/jussi-t-eronen/',
+        orcid: '0000-0002-0390-8044',
       },
       {
         name: 'Laura Ruotsalainen',
@@ -82,6 +88,7 @@ export const tiers: Tier[] = [
         department: 'Department of Computer Science',
         faculty: 'Faculty of Science',
         link: 'https://researchportal.helsinki.fi/fi/persons/laura-ruotsalainen',
+        orcid: '0000-0002-4057-4143',
       },
       {
         name: 'Saara Kekki',
@@ -89,6 +96,7 @@ export const tiers: Tier[] = [
         department: 'Department of Digital Humanities',
         faculty: 'Faculty of Humanities',
         link: 'https://researchportal.helsinki.fi/fi/persons/saara-kekki/',
+        orcid: '0000-0003-1401-8140',
       },
       {
         name: 'Tom Jilbert',
@@ -96,6 +104,7 @@ export const tiers: Tier[] = [
         department: 'Department of Geosciences and Geography',
         faculty: 'Faculty of Science',
         link: 'https://www.helsinki.fi/en/researchgroups/environmental-geochemistry',
+        orcid: '0000-0001-8165-0168',
       },
       {
         name: 'Enrico Di Minin',
@@ -103,6 +112,7 @@ export const tiers: Tier[] = [
         department: 'Department of Geosciences and Geography',
         faculty: 'Faculty of Science',
         link: 'https://researchportal.helsinki.fi/en/persons/enrico-di-minin/',
+        orcid: '0000-0002-5562-318X',
       },
     ],
   },

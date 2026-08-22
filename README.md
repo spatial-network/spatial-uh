@@ -34,8 +34,14 @@ and `public/CNAME`).
   index and, if it's the most recent post, get highlighted on the homepage.
 - **Update the team roster**: edit `src/data/people.ts`.
 - **Update courses**: edit `src/data/courses.ts`.
-- **Everything else** (About copy, Research placeholder, Contact details) lives directly in the
-  corresponding page under `src/pages/`.
+- **Show someone's publications on the Research page**: add an `orcid` field (their ORCID iD,
+  e.g. `0000-0002-6625-4922`) to their entry in `src/data/people.ts`. The Research page currently
+  pulls this for everyone in the `board` tier — to extend it to another tier, edit the `board`
+  lookup in `src/pages/research.astro`. Publications are fetched from ORCID's public API **at
+  build time** (see `src/lib/orcid.ts`), so they refresh on every deploy, not live in the
+  browser — push a commit (or re-run the deploy workflow manually) to pick up new papers.
+- **Everything else** (About copy, Contact details) lives directly in the corresponding page
+  under `src/pages/`.
 
 ## Project structure
 
@@ -44,6 +50,7 @@ src/
   content/posts/       News posts (Markdown, one file per post)
   content.config.ts    Content collection schema
   data/                Team roster and course listings (typed data, not content)
+  lib/orcid.ts          Build-time fetch of recent publications from ORCID's public API
   components/          Reusable UI (cards, nav, hero, CTA banner, etc.)
   layouts/Layout.astro Base HTML shell, nav + footer, SEO meta
   pages/                Routes (one file/folder per URL)
