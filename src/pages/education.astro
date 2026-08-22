@@ -8,15 +8,20 @@ import { departments } from '../data/courses';
 
 <Layout
   title="Education"
-  description="Spatial teaching across departments at the University of Helsinki — GIS, Python, remote sensing, and mapping courses taught by Spatial-UH members."
+  description="A few examples of spatial teaching from Spatial-UH members at the University of Helsinki — not a full course catalogue."
 >
-  <Hero compact eyebrow="Education" title="Teaching by departments" description="Spatial thinking is taught far beyond geography. Here's where to find it across the University of Helsinki." />
+  <Hero
+    compact
+    eyebrow="Education"
+    title="A few examples of spatial teaching"
+    description="Spatial thinking is taught far beyond geography. These are a handful of examples from network members — not a complete course catalogue."
+  />
 
   <section class="section">
     <div class="container">
       {departments.map((dept) => (
         <div class="department">
-          <SectionHeading title={dept.department} />
+          <SectionHeading title={`Examples from the ${dept.department}`} />
           <div class="course-grid">
             {dept.courses.map((course) => (
               <CourseCard course={course} />

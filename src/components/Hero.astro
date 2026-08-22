@@ -3,7 +3,7 @@ import WorldMap from './WorldMap.astro';
 
 interface Props {
   eyebrow?: string;
-  title: string;
+  title?: string;
   description?: string;
   compact?: boolean;
   showGraphic?: boolean;
@@ -16,7 +16,7 @@ const { eyebrow, title, description, compact = false, showGraphic = true } = Ast
   <div class="container hero-grid">
     <div class="hero-copy">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1>{title}</h1>
+      {title && <h1>{title}</h1>}
       {description && <p class="lede">{description}</p>}
       <slot />
     </div>
