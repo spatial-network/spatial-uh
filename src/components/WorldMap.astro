@@ -41,7 +41,7 @@ const helsinki = { col: 22, row: 3 };
       <circle
         cx={p.col * cell + cell / 2}
         cy={p.row * cell + cell / 2}
-        r="1.7"
+        r="2.1"
         style={`animation-delay: ${((p.col + p.row * 2) % 14) * 0.11}s`}
       />
     ))}
@@ -60,8 +60,8 @@ const helsinki = { col: 22, row: 3 };
 
   .dots circle {
     fill: var(--color-ink);
-    opacity: 0.24;
-    animation: dot-pulse 4.5s ease-in-out infinite;
+    opacity: 0.5;
+    animation: dot-pulse 5s ease-in-out infinite;
     transform-origin: center;
     transform-box: fill-box;
   }
@@ -69,12 +69,12 @@ const helsinki = { col: 22, row: 3 };
   @keyframes dot-pulse {
     0%,
     100% {
-      opacity: 0.2;
+      opacity: 0.42;
       transform: scale(1);
     }
     45% {
-      opacity: 0.6;
-      transform: scale(1.35);
+      opacity: 0.7;
+      transform: scale(1.15);
     }
   }
 
