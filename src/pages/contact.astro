@@ -20,13 +20,24 @@ import CTABanner from '../components/CTABanner.astro';
           data, methods, or thinking in any field, feel free to get in touch.
         </p>
 
-        <div class="card contact-card">
-          <span class="tag tag--green">Network coordinator</span>
-          <h2>Anna Saarinen</h2>
-          <p class="dept">Department of Geosciences and Geography, University of Helsinki</p>
-          <a class="button button--primary" href="mailto:anna.saarinen@helsinki.fi">
-            anna.saarinen@helsinki.fi
-          </a>
+        <div class="contact-cards">
+          <div class="card contact-card">
+            <span class="tag tag--green">Network coordinator</span>
+            <h2>Anna Saarinen</h2>
+            <p class="dept">Department of Geosciences and Geography, University of Helsinki</p>
+            <a class="button button--primary" href="mailto:anna.saarinen@helsinki.fi">
+              anna.saarinen@helsinki.fi
+            </a>
+          </div>
+
+          <div class="card contact-card">
+            <span class="tag tag--green">Network co-founder &amp; admin</span>
+            <h2>Kamyar Hasanzadeh</h2>
+            <p class="dept">Department of Geosciences and Geography, University of Helsinki</p>
+            <a class="button button--primary" href="mailto:kamyar.hasanzadeh@helsinki.fi">
+              kamyar.hasanzadeh@helsinki.fi
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -41,12 +52,25 @@ import CTABanner from '../components/CTABanner.astro';
   .contact-grid {
     display: grid;
     gap: 2.5rem;
-    max-width: 48rem;
+    max-width: 56rem;
   }
 
   .intro {
     font-size: 1.05rem;
     color: var(--color-ink-soft);
+    max-width: 42rem;
+  }
+
+  .contact-cards {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 40rem) {
+    .contact-cards {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .contact-card {
