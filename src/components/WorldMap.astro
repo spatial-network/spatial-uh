@@ -1,0 +1,112 @@
+---
+// Stylized dot-matrix world map: a low-res land mask (40x20 cells) rendered
+// as dots, with a pinned, pulsing marker on Helsinki. Fully static SVG,
+// generated at build time — the only "live" part is the CSS animation.
+type Range = [row: number, colStart: number, colEnd: number];
+
+const ranges: Range[] = [
+  [1, 15, 17], [1, 27, 27], [1, 30, 30], [1, 33, 33], [1, 36, 36],
+  [2, 1, 12], [2, 14, 17], [2, 20, 22], [2, 23, 38],
+  [3, 4, 13], [3, 17, 38],
+  [4, 5, 13], [4, 18, 35],
+  [5, 6, 12], [5, 18, 36],
+  [6, 7, 9], [6, 18, 26], [6, 28, 36],
+  [7, 8, 10], [7, 18, 26], [7, 27, 33],
+  [8, 9, 13], [8, 18, 25], [8, 28, 32],
+  [9, 11, 13], [9, 19, 25], [9, 30, 35],
+  [10, 11, 15], [10, 21, 23], [10, 30, 36],
+  [11, 12, 16], [11, 21, 24], [11, 32, 36],
+  [12, 13, 16], [12, 21, 24], [12, 32, 37],
+  [13, 12, 14], [13, 22, 24], [13, 32, 37],
+  [14, 12, 13], [14, 33, 36], [14, 39, 39],
+  [15, 12, 13], [15, 38, 39],
+  [16, 12, 12],
+];
+
+const points: { col: number; row: number }[] = [];
+for (const [row, start, end] of ranges) {
+  for (let col = start; col <= end; col++) points.push({ col, row });
+}
+
+const cell = 10;
+const width = 40 * cell;
+const height = 18 * cell;
+
+const helsinki = { col: 22, row: 3 };
+---
+
+<svg class="world-map" viewBox={`0 0 ${width} ${height}`} fill="none" aria-hidden="true" focusable="false">
+  <g class="dots">
+    {points.map((p) => (
+      <circle
+        cx={p.col * cell + cell / 2}
+        cy={p.row * cell + cell / 2}
+        r="1.7"
+        style={`animation-delay: ${((p.col + p.row * 2) % 14) * 0.11}s`}
+      />
+    ))}
+  </g>
+  <g class="marker" transform={`translate(${helsinki.col * cell + cell / 2} ${helsinki.row * cell + cell / 2})`}>
+    <circle class="ping" r="3" />
+    <circle class="pin-dot" r="3.2" />
+  </g>
+</svg>
+
+<style>
+  .world-map {
+    width: 100%;
+    height: auto;
+  }
+
+  .dots circle {
+    fill: var(--color-ink);
+    opacity: 0.24;
+    animation: dot-pulse 4.5s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(1);
+    }
+    45% {
+      opacity: 0.6;
+      transform: scale(1.35);
+    }
+  }
+
+  .marker .pin-dot {
+    fill: var(--color-green);
+  }
+
+  .marker .ping {
+    stroke: var(--color-green);
+    stroke-width: 1.3;
+    opacity: 0.55;
+    animation: ping 2.6s ease-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  @keyframes ping {
+    0% {
+      r: 3;
+      opacity: 0.55;
+    }
+    80%,
+    100% {
+      r: 15;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dots circle,
+    .marker .ping {
+      animation: none;
+    }
+  }
+</style>

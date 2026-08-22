@@ -1,5 +1,5 @@
 ---
-import NetworkGraphic from './NetworkGraphic.astro';
+import WorldMap from './WorldMap.astro';
 
 interface Props {
   eyebrow?: string;
@@ -22,7 +22,7 @@ const { eyebrow, title, description, compact = false, showGraphic = true } = Ast
     </div>
     {showGraphic && !compact && (
       <div class="hero-graphic">
-        <NetworkGraphic />
+        <WorldMap />
       </div>
     )}
   </div>
@@ -54,7 +54,7 @@ const { eyebrow, title, description, compact = false, showGraphic = true } = Ast
   }
 
   .hero-graphic {
-    max-width: 26rem;
+    max-width: 30rem;
     margin-inline: auto;
   }
 

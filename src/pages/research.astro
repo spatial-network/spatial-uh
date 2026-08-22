@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import { tiers } from '../data/people';
 import { fetchRecentWorks } from '../lib/orcid';
 
@@ -24,12 +23,12 @@ const publications = await Promise.all(
     compact
     eyebrow="Research"
     title="Recent publications"
-    description="A full research directory across the whole network is on its way. In the meantime, here's recent work from our board members, pulled live from their public ORCID records at build time."
+    description="Recent work from our board members, pulled live from their public ORCID records."
   />
 
   <section class="section">
     <div class="container pub-grid">
-      {publications.map(({ person, works, total, ok }) => (
+      {publications.map(({ person, works, ok }) => (
         <article class="card pub-card">
           <div>
             <h3>{person.name}</h3>
@@ -49,7 +48,7 @@ const publications = await Promise.all(
                 ))}
               </ul>
               <a class="link-arrow" href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">
-                View all {total} publications on ORCID
+                View all publications on ORCID
               </a>
             </>
           ) : (
@@ -60,29 +59,6 @@ const publications = await Promise.all(
           )}
         </article>
       ))}
-    </div>
-  </section>
-
-  <section class="section section--tight section--alt">
-    <div class="container placeholder-grid">
-      <div class="card placeholder-card">
-        <span class="tag tag--green">Under construction</span>
-        <h2>A full directory is on its way</h2>
-        <p>
-          The list above only covers board members who have a public ORCID record on file. We're
-          building a page to showcase publications, projects, and datasets from across the whole
-          Spatial-UH network — organised so it's easy to find research by discipline, method, or
-          theme.
-        </p>
-        <p>
-          In the meantime, our <strong>Spatial Work in Focus</strong> series highlights individual
-          projects and papers from members every month.
-        </p>
-        <div class="placeholder-actions">
-          <a class="button button--primary" href="/news">Browse Spatial Work in Focus</a>
-          <a class="button button--ghost" href="/contact">Get in touch</a>
-        </div>
-      </div>
     </div>
   </section>
 </Layout>
@@ -166,31 +142,5 @@ const publications = await Promise.all(
     color: var(--color-ink-soft);
     font-size: 0.9rem;
     margin: 0;
-  }
-
-  .placeholder-grid {
-    display: flex;
-    justify-content: center;
-  }
-
-  .placeholder-card {
-    padding: clamp(2rem, 4vw, 3rem);
-    max-width: 40rem;
-    text-align: left;
-  }
-
-  .placeholder-card h2 {
-    margin-top: 1rem;
-  }
-
-  .placeholder-card p {
-    color: var(--color-ink-soft);
-  }
-
-  .placeholder-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
   }
 </style>
