@@ -2,145 +2,210 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import { tiers } from '../data/people';
-import { fetchRecentWorks } from '../lib/orcid';
+import { fetchRecentWorks, type OrcidWork } from '../lib/orcid';
 
 const board = tiers.find((tier) => tier.id === 'board')?.people ?? [];
 const boardWithOrcid = board.filter((person) => person.orcid);
 
-const publications = await Promise.all(
+const results = await Promise.all(
   boardWithOrcid.map(async (person) => ({
     person,
-    ...(await fetchRecentWorks(person.orcid as string, 5)),
+    ...(await fetchRecentWorks(person.orcid as string, 10)),
   })),
 );
+
+interface MergedWork extends OrcidWork {
+  authorName: string;
+}
+
+const publications: MergedWork[] = [];
+const failedNames: string[] = [];
+
+for (const { person, works, ok } of results) {
+  if (!ok) {
+    failedNames.push(person.name);
+    continue;
+  }
+  for (const work of works) publications.push({ ...work, authorName: person.name });
+}
+
+publications.sort((a, b) => (b.year ?? 0) * 100 + (b.month ?? 0) - ((a.year ?? 0) * 100 + (a.month ?? 0)));
 ---
 
 <Layout
   title="Research"
-  description="Recent publications from Spatial-UH board members, pulled from their public ORCID records."
+  description="Recent publications from Spatial-UH board members, pulled from their public ORCID records — searchable, newest first."
 >
   <Hero
     compact
     eyebrow="Research"
     title="Recent publications"
-    description="Recent work from our board members, pulled live from their public ORCID records."
+    description="Recent work from our board members, pulled live from their public ORCID records — newest first, searchable below."
   />
 
   <section class="section">
-    <div class="container pub-grid">
-      {publications.map(({ person, works, ok }) => (
-        <article class="card pub-card">
-          <div>
-            <h3>{person.name}</h3>
-            <p class="role">{person.title}</p>
-          </div>
+    <div class="container">
+      <form class="search-form" role="search" id="pub-search-form">
+        <label for="pub-search" class="visually-hidden">Search publications</label>
+        <input id="pub-search" type="search" placeholder="Search by title, author, or journal…" autocomplete="off" />
+        <button type="submit" class="button button--primary">Search</button>
+      </form>
 
-          {ok && works.length > 0 ? (
-            <>
-              <ul class="work-list">
-                {works.map((work) => (
-                  <li>
-                    <a href={work.url} target="_blank" rel="noopener noreferrer">{work.title}</a>
-                    {(work.journal || work.year) && (
-                      <span class="work-meta">{[work.journal, work.year].filter(Boolean).join(' · ')}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <a class="link-arrow" href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">
-                View all publications on ORCID
-              </a>
-            </>
-          ) : (
-            <p class="unavailable">
-              Publications couldn't be loaded right now —
-              <a href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">view on ORCID</a>.
+      <ul class="pub-list" id="pub-list">
+        {publications.map((work) => (
+          <li data-search={`${work.title} ${work.authorName} ${work.journal ?? ''}`.toLowerCase()}>
+            <a href={work.url} target="_blank" rel="noopener noreferrer">{work.title}</a>
+            <p class="pub-meta">
+              <span class="pub-author">{work.authorName}</span>
+              {(work.journal || work.year) && <span> · {[work.journal, work.year].filter(Boolean).join(' · ')}</span>}
             </p>
-          )}
-        </article>
-      ))}
+          </li>
+        ))}
+      </ul>
+
+      <p class="no-results" id="no-results" hidden>No publications match your search.</p>
+
+      {failedNames.length > 0 && (
+        <p class="fetch-note">Publications couldn't be loaded right now for: {failedNames.join(', ')}.</p>
+      )}
+
+      <div class="orcid-links">
+        <span class="orcid-links-label">Full records on ORCID:</span>
+        {boardWithOrcid.map((person, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true"> · </span>}
+            <a href={`https://orcid.org/${person.orcid}`} target="_blank" rel="noopener noreferrer">{person.name}</a>
+          </>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .pub-grid {
-    display: grid;
-    gap: 1.5rem;
-    grid-template-columns: 1fr;
-  }
-
-  @media (min-width: 48rem) {
-    .pub-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .pub-card {
-    padding: 1.75rem;
+  .search-form {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    max-width: 34rem;
   }
 
-  .pub-card h3 {
-    margin-bottom: 0.15rem;
-    font-size: 1.1rem;
+  .search-form input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--color-ink);
   }
 
-  .pub-card .role {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 0.9rem;
+  .search-form input:focus {
+    outline: 2px solid var(--color-green);
+    outline-offset: 1px;
   }
 
-  .work-list {
+  .pub-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    max-width: 42rem;
   }
 
-  .work-list li {
-    padding-top: 0.75rem;
+  .pub-list li {
+    padding: 1.1rem 0;
     border-top: 1px solid var(--color-line);
   }
 
-  .work-list li:first-child {
-    padding-top: 0;
+  .pub-list li:first-child {
     border-top: none;
   }
 
-  .work-list a {
-    display: block;
+  .pub-list a {
     text-decoration: none;
     color: var(--color-ink);
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.4;
   }
 
-  .work-list a:hover {
+  .pub-list a:hover {
     color: var(--color-green);
   }
 
-  .work-meta {
-    display: block;
-    margin-top: 0.2rem;
-    font-size: 0.82rem;
+  .pub-meta {
+    margin: 0.3rem 0 0;
+    font-size: 0.85rem;
     color: var(--color-ink-soft);
   }
 
-  .pub-card .link-arrow {
-    font-size: 0.88rem;
-    margin-top: auto;
+  .pub-author {
+    font-weight: 600;
+    color: var(--color-ink);
   }
 
-  .unavailable {
+  .no-results {
     color: var(--color-ink-soft);
-    font-size: 0.9rem;
-    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .fetch-note {
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+    margin-top: 1.5rem;
+  }
+
+  .orcid-links {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+    line-height: 1.9;
+  }
+
+  .orcid-links-label {
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-right: 0.4rem;
+  }
+
+  .orcid-links a {
+    color: var(--color-ink-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 2px;
+  }
+
+  .orcid-links a:hover {
+    color: var(--color-green);
   }
 </style>
+
+<script>
+  const form = document.getElementById('pub-search-form');
+  const input = document.getElementById('pub-search') as HTMLInputElement | null;
+  const list = document.getElementById('pub-list');
+  const noResults = document.getElementById('no-results');
+  const items = list ? Array.from(list.querySelectorAll<HTMLLIElement>('li')) : [];
+
+  function filterPublications() {
+    const query = (input?.value ?? '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const item of items) {
+      const matches = !query || (item.dataset.search ?? '').includes(query);
+      item.hidden = !matches;
+      if (matches) visibleCount += 1;
+    }
+
+    if (noResults) noResults.hidden = visibleCount !== 0;
+  }
+
+  input?.addEventListener('input', filterPublications);
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    filterPublications();
+  });
+</script>
