@@ -16,13 +16,15 @@ npm run preview   # preview the production build locally
 
 ## Before going live
 
-1. **Set the real domain.** Replace the placeholder domain in `astro.config.mjs` (`site`) and in
-   `public/CNAME` with the actual custom domain once it's chosen. If you'd rather use the default
-   `<username>.github.io/spatial-uh/` URL instead of a custom domain, delete `public/CNAME` and
-   set `site`/`base` in `astro.config.mjs` accordingly.
-2. **Enable GitHub Pages** in the repo's Settings → Pages, with source set to "GitHub Actions."
-   The included workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to
-   `main`.
+The site is configured for the custom domain **spatial-uh.fi** (`astro.config.mjs`'s `site`,
+and `public/CNAME`).
+
+1. **Point DNS at GitHub Pages.** At your registrar, set an `ALIAS`/`ANAME` (or `A` records
+   pointing at GitHub's Pages IPs) for the apex domain, per
+   [GitHub's custom domain docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+2. **Enable GitHub Pages** in the repo's Settings → Pages, with source set to "GitHub Actions,"
+   and the custom domain set to `spatial-uh.fi`. The included workflow
+   (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`.
 
 ## Editing content
 
