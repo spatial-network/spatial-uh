@@ -8,7 +8,7 @@ summary: "How historical travel routes, seasonal accessibility, and spatial fric
 
 This feature, introduced by our member **Ville-Pekka Kääriäinen**, explores how historical travel routes, seasonal accessibility, and spatial frictions shaped participation in early modern courts.
 
-In early modern Scandinavia, failure to appear in court was among the most common legal offences. Earlier research has emphasized distance as the primary explanation, suggesting that in Finland — and particularly in its eastern periphery — vast distances posed overwhelming logistical challenges for both state authorities and local inhabitants.
+In early modern Scandinavia, failure to appear in court was among the most common legal offences. Earlier research has emphasized distance as the primary explanation, suggesting that in Finland, and particularly in its eastern periphery, vast distances posed overwhelming logistical challenges for both state authorities and local inhabitants.
 
 In my doctoral dissertation on local state formation in the parish of Iisalmi (in present-day Upper Savo), I revisited this question using a combination of quantitative, qualitative, and spatial methods. The findings suggest that the role of sheer distance has been overestimated. Instead, case type played a considerably stronger role in explaining absences: offences such as theft exhibited high rates of non-appearance, whereas cases involving the confirmation of land rights showed markedly fewer failures to attend. Seasonality and distance did matter, but their influence was more modest than previously assumed.
 

@@ -75,7 +75,7 @@ export const departments: DepartmentCourses[] = [
         instructors: 'Saara Kekki',
         language: 'English',
         link: 'https://studies.helsinki.fi/courses/course-implementation/hy-opt-cur-2526-cc4e9f05-6121-4085-90ef-9be9cab90f70/HISM-311',
-        description: 'A practical, project-based course on using GIS and mapping methods to explore humanities research questions with QGIS — no prior experience required.',
+        description: 'A practical, project-based course on using GIS and mapping methods to explore humanities research questions with QGIS. No prior experience required.',
       },
     ],
   },
