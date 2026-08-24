@@ -17,23 +17,21 @@ function isActive(href: string) {
 }
 ---
 
-<div class="uh-bar">
-  <div class="container uh-bar-inner">
-    <a class="uh-bar-link" href="https://www.helsinki.fi/en" target="_blank" rel="noopener noreferrer">
-      A network at the <strong>University of Helsinki</strong>
-    </a>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="currentColor"/>
-        <circle cx="12" cy="10" r="3.2" fill="#4c9a72"/>
-      </svg>
-      <span class="brand-word">Spatial<span class="brand-dash">·</span>UH</span>
-    </a>
+    <div class="brand-group">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="currentColor"/>
+          <circle cx="12" cy="10" r="3.2" fill="#4c9a72"/>
+        </svg>
+        <span class="brand-word">Spatial<span class="brand-dash">·</span>UH</span>
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="affiliation" href="https://www.helsinki.fi/en" target="_blank" rel="noopener noreferrer">
+        University of Helsinki
+      </a>
+    </div>
 
     <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Toggle navigation</span>
@@ -55,32 +53,6 @@ function isActive(href: string) {
 </header>
 
 <style>
-  .uh-bar {
-    background: var(--color-ink);
-  }
-
-  .uh-bar-inner {
-    display: flex;
-    align-items: center;
-    padding-block: 0.4rem;
-  }
-
-  .uh-bar-link {
-    color: color-mix(in srgb, var(--color-bg) 82%, transparent);
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
-  }
-
-  .uh-bar-link strong {
-    color: var(--color-bg);
-    font-weight: 600;
-  }
-
-  .uh-bar-link:hover {
-    color: var(--color-bg);
-  }
-
   .site-header {
     position: sticky;
     top: 0;
@@ -118,6 +90,41 @@ function isActive(href: string) {
 
   .brand-dash {
     color: var(--color-green);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .brand-divider {
+    width: 1px;
+    height: 1.5rem;
+    background: var(--color-line);
+    flex: none;
+  }
+
+  .affiliation {
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .affiliation:hover {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 26rem) {
+    .brand-divider,
+    .affiliation {
+      display: none;
+    }
   }
 
   .nav-toggle {
