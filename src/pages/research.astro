@@ -32,15 +32,8 @@ for (const { person, works, ok } of results) {
 publications.sort((a, b) => (b.year ?? 0) * 100 + (b.month ?? 0) - ((a.year ?? 0) * 100 + (a.month ?? 0)));
 ---
 
-<Layout
-  title="Research"
-  description="Recent publications from our leading members, pulled from their public ORCID records: searchable, newest first."
->
-  <Hero
-    compact
-    eyebrow="Research"
-    description="Recent publications from our leading members, pulled live from their public ORCID records. Newest first, searchable below."
-  />
+<Layout title="Research" description="Recent publications from our leading members.">
+  <Hero compact eyebrow="Research" description="Recent publications from our leading members." />
 
   <section class="section">
     <div class="container">
@@ -69,7 +62,7 @@ publications.sort((a, b) => (b.year ?? 0) * 100 + (b.month ?? 0) - ((a.year ?? 0
       )}
 
       <div class="orcid-links">
-        <span class="orcid-links-label">Full records on ORCID:</span>
+        <span class="orcid-links-label">Full publication lists:</span>
         {boardWithOrcid.map((person, i) => (
           <>
             {i > 0 && <span aria-hidden="true"> · </span>}

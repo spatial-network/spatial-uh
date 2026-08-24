@@ -17,6 +17,14 @@ function isActive(href: string) {
 }
 ---
 
+<div class="uh-bar">
+  <div class="container uh-bar-inner">
+    <a class="uh-bar-link" href="https://www.helsinki.fi/en" target="_blank" rel="noopener noreferrer">
+      A network at the <strong>University of Helsinki</strong>
+    </a>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">
@@ -47,6 +55,32 @@ function isActive(href: string) {
 </header>
 
 <style>
+  .uh-bar {
+    background: var(--color-ink);
+  }
+
+  .uh-bar-inner {
+    display: flex;
+    align-items: center;
+    padding-block: 0.4rem;
+  }
+
+  .uh-bar-link {
+    color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+
+  .uh-bar-link strong {
+    color: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .uh-bar-link:hover {
+    color: var(--color-bg);
+  }
+
   .site-header {
     position: sticky;
     top: 0;
