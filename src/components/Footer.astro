@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <div class="footer-meta">
-      <p>United by a shared interest in spatial thinking and geospatial data, the Spatial Network at the University of Helsinki brings together researchers from across its faculties, spanning geography, computer science, the humanities, and the environmental sciences.</p>
+      <p>United by a shared interest in spatial thinking and geospatial data, the Spatial Network at the <strong>University of Helsinki</strong> brings together researchers from across its faculties, spanning geography, computer science, the humanities, and the environmental sciences.</p>
       <p class="footer-copy">© {year} Spatial-UH · University of Helsinki</p>
     </div>
   </div>
@@ -82,6 +82,11 @@ const year = new Date().getFullYear();
   .footer-meta {
     color: var(--color-ink-soft);
     font-size: 0.85rem;
+  }
+
+  .footer-meta strong {
+    color: var(--color-ink);
+    font-weight: 600;
   }
 
   .footer-copy {
