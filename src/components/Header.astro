@@ -29,6 +29,7 @@ function isActive(href: string) {
       </a>
       <span class="brand-divider" aria-hidden="true"></span>
       <a class="affiliation" href="https://www.helsinki.fi/en" target="_blank" rel="noopener noreferrer">
+        <img class="affiliation-mark" src="/uh-mark.png" alt="" width="42" height="28" loading="eager" />
         University of Helsinki
       </a>
     </div>
@@ -107,6 +108,9 @@ function isActive(href: string) {
   }
 
   .affiliation {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     text-decoration: none;
     color: var(--color-ink-soft);
     font-size: 0.85rem;
@@ -116,8 +120,19 @@ function isActive(href: string) {
     text-overflow: ellipsis;
   }
 
+  .affiliation-mark {
+    flex: none;
+    width: 1.75rem;
+    height: auto;
+    opacity: 0.85;
+  }
+
   .affiliation:hover {
     color: var(--color-ink);
+  }
+
+  .affiliation:hover .affiliation-mark {
+    opacity: 1;
   }
 
   @media (max-width: 26rem) {
