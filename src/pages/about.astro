@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PersonCard from '../components/PersonCard.astro';
-import CTABanner from '../components/CTABanner.astro';
 import { tiers } from '../data/people';
 ---
 
@@ -40,15 +39,11 @@ import { tiers } from '../data/people';
         </p>
         <p>
           This website is a window into our activities, highlighting our research and teaching, and
-          sharing news and updates from our growing community.
+          sharing news and updates from our growing community. Interested in getting involved?
+          See how to <a class="link-arrow" href="/join">join the network</a>.
         </p>
       </div>
     </div>
-  </section>
-
-  <section class="section section--alt">
-    <CTABanner />
-    <p class="container form-note">Signing in with a University of Helsinki account is required to register.</p>
   </section>
 
   <section class="section">
@@ -83,13 +78,6 @@ import { tiers } from '../data/people';
   .prose p {
     color: var(--color-ink-soft);
     font-size: 1.05rem;
-  }
-
-  .form-note {
-    text-align: center;
-    color: var(--color-ink-soft);
-    font-size: 0.85rem;
-    margin-top: 1rem;
   }
 
   .tier {
